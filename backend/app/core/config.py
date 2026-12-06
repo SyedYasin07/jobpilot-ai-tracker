@@ -65,6 +65,10 @@ class Settings(BaseSettings):
     FIRST_SUPERUSER: EmailStr
     FIRST_SUPERUSER_PASSWORD: str
 
+    # File uploads (resumes)
+    UPLOAD_DIR: str = "uploads"
+    MAX_RESUME_SIZE_BYTES: int = 10 * 1024 * 1024
+
     def _check_default_secret(self, var_name: str, value: str | None) -> None:
         if value == "changethis":
             message = (
