@@ -16,7 +16,10 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
 import { Route as LayoutAdminRouteImport } from './routes/_layout/admin'
+import { Route as LayoutApplicationsRouteImport } from './routes/_layout/applications'
 import { Route as LayoutItemsRouteImport } from './routes/_layout/items'
+import { Route as LayoutRemindersRouteImport } from './routes/_layout/reminders'
+import { Route as LayoutResumesRouteImport } from './routes/_layout/resumes'
 import { Route as LayoutSettingsRouteImport } from './routes/_layout/settings'
 
 const LayoutRoute = LayoutRouteImport.update({
@@ -53,9 +56,24 @@ const LayoutAdminRoute = LayoutAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutApplicationsRoute = LayoutApplicationsRouteImport.update({
+  id: '/applications',
+  path: '/applications',
+  getParentRoute: () => LayoutRoute,
+} as any)
 const LayoutItemsRoute = LayoutItemsRouteImport.update({
   id: '/items',
   path: '/items',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutRemindersRoute = LayoutRemindersRouteImport.update({
+  id: '/reminders',
+  path: '/reminders',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutResumesRoute = LayoutResumesRouteImport.update({
+  id: '/resumes',
+  path: '/resumes',
   getParentRoute: () => LayoutRoute,
 } as any)
 const LayoutSettingsRoute = LayoutSettingsRouteImport.update({
@@ -71,7 +89,10 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/admin': typeof LayoutAdminRoute
+  '/applications': typeof LayoutApplicationsRoute
   '/items': typeof LayoutItemsRoute
+  '/reminders': typeof LayoutRemindersRoute
+  '/resumes': typeof LayoutResumesRoute
   '/settings': typeof LayoutSettingsRoute
 }
 export interface FileRoutesByTo {
@@ -80,7 +101,10 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/admin': typeof LayoutAdminRoute
+  '/applications': typeof LayoutApplicationsRoute
   '/items': typeof LayoutItemsRoute
+  '/reminders': typeof LayoutRemindersRoute
+  '/resumes': typeof LayoutResumesRoute
   '/settings': typeof LayoutSettingsRoute
   '/': typeof LayoutIndexRoute
 }
@@ -92,7 +116,10 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/_layout/admin': typeof LayoutAdminRoute
+  '/_layout/applications': typeof LayoutApplicationsRoute
   '/_layout/items': typeof LayoutItemsRoute
+  '/_layout/reminders': typeof LayoutRemindersRoute
+  '/_layout/resumes': typeof LayoutResumesRoute
   '/_layout/settings': typeof LayoutSettingsRoute
   '/_layout/': typeof LayoutIndexRoute
 }
@@ -105,7 +132,10 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/signup'
     | '/admin'
+    | '/applications'
     | '/items'
+    | '/reminders'
+    | '/resumes'
     | '/settings'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -114,7 +144,10 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/signup'
     | '/admin'
+    | '/applications'
     | '/items'
+    | '/reminders'
+    | '/resumes'
     | '/settings'
     | '/'
   id:
@@ -125,7 +158,10 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/signup'
     | '/_layout/admin'
+    | '/_layout/applications'
     | '/_layout/items'
+    | '/_layout/reminders'
+    | '/_layout/resumes'
     | '/_layout/settings'
     | '/_layout/'
   fileRoutesById: FileRoutesById
@@ -189,11 +225,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutAdminRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/applications': {
+      id: '/_layout/applications'
+      path: '/applications'
+      fullPath: '/applications'
+      preLoaderRoute: typeof LayoutApplicationsRouteImport
+      parentRoute: typeof LayoutRoute
+    }
     '/_layout/items': {
       id: '/_layout/items'
       path: '/items'
       fullPath: '/items'
       preLoaderRoute: typeof LayoutItemsRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/reminders': {
+      id: '/_layout/reminders'
+      path: '/reminders'
+      fullPath: '/reminders'
+      preLoaderRoute: typeof LayoutRemindersRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/resumes': {
+      id: '/_layout/resumes'
+      path: '/resumes'
+      fullPath: '/resumes'
+      preLoaderRoute: typeof LayoutResumesRouteImport
       parentRoute: typeof LayoutRoute
     }
     '/_layout/settings': {
@@ -208,14 +265,20 @@ declare module '@tanstack/react-router' {
 
 interface LayoutRouteChildren {
   LayoutAdminRoute: typeof LayoutAdminRoute
+  LayoutApplicationsRoute: typeof LayoutApplicationsRoute
   LayoutItemsRoute: typeof LayoutItemsRoute
+  LayoutRemindersRoute: typeof LayoutRemindersRoute
+  LayoutResumesRoute: typeof LayoutResumesRoute
   LayoutSettingsRoute: typeof LayoutSettingsRoute
   LayoutIndexRoute: typeof LayoutIndexRoute
 }
 
 const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutAdminRoute: LayoutAdminRoute,
+  LayoutApplicationsRoute: LayoutApplicationsRoute,
   LayoutItemsRoute: LayoutItemsRoute,
+  LayoutRemindersRoute: LayoutRemindersRoute,
+  LayoutResumesRoute: LayoutResumesRoute,
   LayoutSettingsRoute: LayoutSettingsRoute,
   LayoutIndexRoute: LayoutIndexRoute,
 }

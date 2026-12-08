@@ -5,6 +5,11 @@ export type ClientOptions = {
 };
 
 /**
+ * ApplicationStatus
+ */
+export type ApplicationStatus = 'wishlist' | 'applied' | 'interview' | 'offer' | 'rejected';
+
+/**
  * Body_login-login_access_token
  */
 export type Body_login_login_access_token = {
@@ -32,6 +37,142 @@ export type Body_login_login_access_token = {
      * Client Secret
      */
     client_secret?: string | null;
+};
+
+/**
+ * Body_resumes-upload_resume
+ */
+export type Body_resumes_upload_resume = {
+    /**
+     * File
+     */
+    file: Blob | File;
+    /**
+     * Title
+     */
+    title?: string;
+    /**
+     * Is Primary
+     */
+    is_primary?: boolean;
+};
+
+/**
+ * Body_resumes-upload_resume_version
+ */
+export type Body_resumes_upload_resume_version = {
+    /**
+     * File
+     */
+    file: Blob | File;
+};
+
+/**
+ * CompaniesPublic
+ */
+export type CompaniesPublic = {
+    /**
+     * Data
+     */
+    data: Array<CompanyPublic>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
+ * CompanyCreate
+ */
+export type CompanyCreate = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Website
+     */
+    website?: string | null;
+    /**
+     * Industry
+     */
+    industry?: string | null;
+    /**
+     * Location
+     */
+    location?: string | null;
+    /**
+     * Notes
+     */
+    notes?: string | null;
+};
+
+/**
+ * CompanyPublic
+ */
+export type CompanyPublic = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Website
+     */
+    website?: string | null;
+    /**
+     * Industry
+     */
+    industry?: string | null;
+    /**
+     * Location
+     */
+    location?: string | null;
+    /**
+     * Notes
+     */
+    notes?: string | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Owner Id
+     */
+    owner_id: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+};
+
+/**
+ * CompanyUpdate
+ */
+export type CompanyUpdate = {
+    /**
+     * Name
+     */
+    name?: string | null;
+    /**
+     * Website
+     */
+    website?: string | null;
+    /**
+     * Industry
+     */
+    industry?: string | null;
+    /**
+     * Location
+     */
+    location?: string | null;
+    /**
+     * Notes
+     */
+    notes?: string | null;
 };
 
 /**
@@ -113,6 +254,325 @@ export type ItemsPublic = {
 };
 
 /**
+ * JobApplicationCreate
+ */
+export type JobApplicationCreate = {
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Url
+     */
+    url?: string | null;
+    /**
+     * Location
+     */
+    location?: string | null;
+    /**
+     * Salary Min
+     */
+    salary_min?: number | null;
+    /**
+     * Salary Max
+     */
+    salary_max?: number | null;
+    /**
+     * Salary Currency
+     */
+    salary_currency?: string;
+    status?: ApplicationStatus;
+    /**
+     * Position
+     */
+    position?: number;
+    /**
+     * Job Description
+     */
+    job_description?: string | null;
+    /**
+     * Notes
+     */
+    notes?: string | null;
+    /**
+     * Applied At
+     */
+    applied_at?: string | null;
+    /**
+     * Deadline
+     */
+    deadline?: string | null;
+    /**
+     * Company Id
+     */
+    company_id?: string | null;
+    /**
+     * Company Name
+     */
+    company_name?: string | null;
+    /**
+     * Tag Ids
+     */
+    tag_ids?: Array<string>;
+};
+
+/**
+ * JobApplicationDetailPublic
+ */
+export type JobApplicationDetailPublic = {
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Url
+     */
+    url?: string | null;
+    /**
+     * Location
+     */
+    location?: string | null;
+    /**
+     * Salary Min
+     */
+    salary_min?: number | null;
+    /**
+     * Salary Max
+     */
+    salary_max?: number | null;
+    /**
+     * Salary Currency
+     */
+    salary_currency?: string;
+    status?: ApplicationStatus;
+    /**
+     * Position
+     */
+    position?: number;
+    /**
+     * Job Description
+     */
+    job_description?: string | null;
+    /**
+     * Notes
+     */
+    notes?: string | null;
+    /**
+     * Applied At
+     */
+    applied_at?: string | null;
+    /**
+     * Deadline
+     */
+    deadline?: string | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Owner Id
+     */
+    owner_id: string;
+    /**
+     * Company Id
+     */
+    company_id: string;
+    company?: CompanyPublic | null;
+    /**
+     * Tags
+     */
+    tags?: Array<TagPublic>;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+    /**
+     * Status History
+     */
+    status_history?: Array<StatusHistoryPublic>;
+    /**
+     * Reminders
+     */
+    reminders?: Array<ReminderPublic>;
+};
+
+/**
+ * JobApplicationPublic
+ */
+export type JobApplicationPublic = {
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Url
+     */
+    url?: string | null;
+    /**
+     * Location
+     */
+    location?: string | null;
+    /**
+     * Salary Min
+     */
+    salary_min?: number | null;
+    /**
+     * Salary Max
+     */
+    salary_max?: number | null;
+    /**
+     * Salary Currency
+     */
+    salary_currency?: string;
+    status?: ApplicationStatus;
+    /**
+     * Position
+     */
+    position?: number;
+    /**
+     * Job Description
+     */
+    job_description?: string | null;
+    /**
+     * Notes
+     */
+    notes?: string | null;
+    /**
+     * Applied At
+     */
+    applied_at?: string | null;
+    /**
+     * Deadline
+     */
+    deadline?: string | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Owner Id
+     */
+    owner_id: string;
+    /**
+     * Company Id
+     */
+    company_id: string;
+    company?: CompanyPublic | null;
+    /**
+     * Tags
+     */
+    tags?: Array<TagPublic>;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+};
+
+/**
+ * JobApplicationStatusUpdate
+ */
+export type JobApplicationStatusUpdate = {
+    status: ApplicationStatus;
+    /**
+     * Position
+     */
+    position?: number;
+    /**
+     * Note
+     */
+    note?: string | null;
+};
+
+/**
+ * JobApplicationUpdate
+ */
+export type JobApplicationUpdate = {
+    /**
+     * Title
+     */
+    title?: string | null;
+    /**
+     * Company Id
+     */
+    company_id?: string | null;
+    /**
+     * Company Name
+     */
+    company_name?: string | null;
+    /**
+     * Url
+     */
+    url?: string | null;
+    /**
+     * Location
+     */
+    location?: string | null;
+    /**
+     * Salary Min
+     */
+    salary_min?: number | null;
+    /**
+     * Salary Max
+     */
+    salary_max?: number | null;
+    /**
+     * Salary Currency
+     */
+    salary_currency?: string | null;
+    status?: ApplicationStatus | null;
+    /**
+     * Position
+     */
+    position?: number | null;
+    /**
+     * Job Description
+     */
+    job_description?: string | null;
+    /**
+     * Notes
+     */
+    notes?: string | null;
+    /**
+     * Applied At
+     */
+    applied_at?: string | null;
+    /**
+     * Deadline
+     */
+    deadline?: string | null;
+    /**
+     * Tag Ids
+     */
+    tag_ids?: Array<string> | null;
+    /**
+     * Status Note
+     */
+    status_note?: string | null;
+};
+
+/**
+ * JobApplicationsPublic
+ */
+export type JobApplicationsPublic = {
+    /**
+     * Data
+     */
+    data: Array<JobApplicationPublic>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
  * Message
  */
 export type Message = {
@@ -156,6 +616,371 @@ export type PrivateUserCreate = {
      * Is Verified
      */
     is_verified?: boolean;
+};
+
+/**
+ * ReminderCreate
+ */
+export type ReminderCreate = {
+    reminder_type?: ReminderType;
+    /**
+     * Remind At
+     */
+    remind_at: string;
+    /**
+     * Message
+     */
+    message: string;
+    /**
+     * Application Id
+     */
+    application_id: string;
+};
+
+/**
+ * ReminderPublic
+ */
+export type ReminderPublic = {
+    reminder_type?: ReminderType;
+    /**
+     * Remind At
+     */
+    remind_at: string;
+    /**
+     * Message
+     */
+    message: string;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Owner Id
+     */
+    owner_id: string;
+    /**
+     * Application Id
+     */
+    application_id: string;
+    /**
+     * Is Sent
+     */
+    is_sent: boolean;
+    /**
+     * Sent At
+     */
+    sent_at?: string | null;
+    /**
+     * Is Dismissed
+     */
+    is_dismissed: boolean;
+    /**
+     * Created At
+     */
+    created_at: string;
+};
+
+/**
+ * ReminderType
+ */
+export type ReminderType = 'follow_up' | 'deadline' | 'custom';
+
+/**
+ * ReminderUpdate
+ */
+export type ReminderUpdate = {
+    reminder_type?: ReminderType | null;
+    /**
+     * Remind At
+     */
+    remind_at?: string | null;
+    /**
+     * Message
+     */
+    message?: string | null;
+    /**
+     * Is Dismissed
+     */
+    is_dismissed?: boolean | null;
+};
+
+/**
+ * RemindersPublic
+ */
+export type RemindersPublic = {
+    /**
+     * Data
+     */
+    data: Array<ReminderPublic>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
+ * ResumeDetailPublic
+ */
+export type ResumeDetailPublic = {
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Is Primary
+     */
+    is_primary?: boolean;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Owner Id
+     */
+    owner_id: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+    /**
+     * Versions
+     */
+    versions?: Array<ResumeVersionPublic>;
+};
+
+/**
+ * ResumePublic
+ */
+export type ResumePublic = {
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Is Primary
+     */
+    is_primary?: boolean;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Owner Id
+     */
+    owner_id: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+    latest_version?: ResumeVersionSummaryPublic | null;
+    /**
+     * Version Count
+     */
+    version_count?: number;
+};
+
+/**
+ * ResumeUpdate
+ */
+export type ResumeUpdate = {
+    /**
+     * Title
+     */
+    title?: string | null;
+    /**
+     * Is Primary
+     */
+    is_primary?: boolean | null;
+};
+
+/**
+ * ResumeVersionPublic
+ */
+export type ResumeVersionPublic = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Resume Id
+     */
+    resume_id: string;
+    /**
+     * Version Number
+     */
+    version_number: number;
+    /**
+     * File Name
+     */
+    file_name: string;
+    /**
+     * Mime Type
+     */
+    mime_type: string;
+    /**
+     * File Size Bytes
+     */
+    file_size_bytes: number;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Extracted Text
+     */
+    extracted_text: string;
+};
+
+/**
+ * ResumeVersionSummaryPublic
+ */
+export type ResumeVersionSummaryPublic = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Resume Id
+     */
+    resume_id: string;
+    /**
+     * Version Number
+     */
+    version_number: number;
+    /**
+     * File Name
+     */
+    file_name: string;
+    /**
+     * Mime Type
+     */
+    mime_type: string;
+    /**
+     * File Size Bytes
+     */
+    file_size_bytes: number;
+    /**
+     * Created At
+     */
+    created_at: string;
+};
+
+/**
+ * ResumesPublic
+ */
+export type ResumesPublic = {
+    /**
+     * Data
+     */
+    data: Array<ResumePublic>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
+ * StatusHistoryPublic
+ */
+export type StatusHistoryPublic = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Application Id
+     */
+    application_id: string;
+    /**
+     * Changed By Id
+     */
+    changed_by_id: string;
+    from_status?: ApplicationStatus | null;
+    to_status: ApplicationStatus;
+    /**
+     * Note
+     */
+    note?: string | null;
+    /**
+     * Changed At
+     */
+    changed_at: string;
+};
+
+/**
+ * TagCreate
+ */
+export type TagCreate = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Color
+     */
+    color?: string;
+};
+
+/**
+ * TagPublic
+ */
+export type TagPublic = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Color
+     */
+    color?: string;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Owner Id
+     */
+    owner_id: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+};
+
+/**
+ * TagUpdate
+ */
+export type TagUpdate = {
+    /**
+     * Name
+     */
+    name?: string | null;
+    /**
+     * Color
+     */
+    color?: string | null;
+};
+
+/**
+ * TagsPublic
+ */
+export type TagsPublic = {
+    /**
+     * Data
+     */
+    data: Array<TagPublic>;
+    /**
+     * Count
+     */
+    count: number;
 };
 
 /**
@@ -920,6 +1745,867 @@ export type itemsUpdateItemResponses = {
 };
 
 export type itemsUpdateItemResponse = itemsUpdateItemResponses[keyof itemsUpdateItemResponses];
+
+export type companiesReadCompaniesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Q
+         */
+        q?: string | null;
+        /**
+         * Skip
+         */
+        skip?: number;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/companies/';
+};
+
+export type companiesReadCompaniesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type companiesReadCompaniesError = companiesReadCompaniesErrors[keyof companiesReadCompaniesErrors];
+
+export type companiesReadCompaniesResponses = {
+    /**
+     * Successful Response
+     */
+    200: CompaniesPublic;
+};
+
+export type companiesReadCompaniesResponse = companiesReadCompaniesResponses[keyof companiesReadCompaniesResponses];
+
+export type companiesCreateCompanyData = {
+    body: CompanyCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/companies/';
+};
+
+export type companiesCreateCompanyErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type companiesCreateCompanyError = companiesCreateCompanyErrors[keyof companiesCreateCompanyErrors];
+
+export type companiesCreateCompanyResponses = {
+    /**
+     * Successful Response
+     */
+    201: CompanyPublic;
+};
+
+export type companiesCreateCompanyResponse = companiesCreateCompanyResponses[keyof companiesCreateCompanyResponses];
+
+export type companiesDeleteCompanyData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/companies/{id}';
+};
+
+export type companiesDeleteCompanyErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type companiesDeleteCompanyError = companiesDeleteCompanyErrors[keyof companiesDeleteCompanyErrors];
+
+export type companiesDeleteCompanyResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type companiesDeleteCompanyResponse = companiesDeleteCompanyResponses[keyof companiesDeleteCompanyResponses];
+
+export type companiesReadCompanyData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/companies/{id}';
+};
+
+export type companiesReadCompanyErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type companiesReadCompanyError = companiesReadCompanyErrors[keyof companiesReadCompanyErrors];
+
+export type companiesReadCompanyResponses = {
+    /**
+     * Successful Response
+     */
+    200: CompanyPublic;
+};
+
+export type companiesReadCompanyResponse = companiesReadCompanyResponses[keyof companiesReadCompanyResponses];
+
+export type companiesUpdateCompanyData = {
+    body: CompanyUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/companies/{id}';
+};
+
+export type companiesUpdateCompanyErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type companiesUpdateCompanyError = companiesUpdateCompanyErrors[keyof companiesUpdateCompanyErrors];
+
+export type companiesUpdateCompanyResponses = {
+    /**
+     * Successful Response
+     */
+    200: CompanyPublic;
+};
+
+export type companiesUpdateCompanyResponse = companiesUpdateCompanyResponses[keyof companiesUpdateCompanyResponses];
+
+export type tagsReadTagsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Skip
+         */
+        skip?: number;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/tags/';
+};
+
+export type tagsReadTagsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type tagsReadTagsError = tagsReadTagsErrors[keyof tagsReadTagsErrors];
+
+export type tagsReadTagsResponses = {
+    /**
+     * Successful Response
+     */
+    200: TagsPublic;
+};
+
+export type tagsReadTagsResponse = tagsReadTagsResponses[keyof tagsReadTagsResponses];
+
+export type tagsCreateTagData = {
+    body: TagCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/tags/';
+};
+
+export type tagsCreateTagErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type tagsCreateTagError = tagsCreateTagErrors[keyof tagsCreateTagErrors];
+
+export type tagsCreateTagResponses = {
+    /**
+     * Successful Response
+     */
+    201: TagPublic;
+};
+
+export type tagsCreateTagResponse = tagsCreateTagResponses[keyof tagsCreateTagResponses];
+
+export type tagsDeleteTagData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/tags/{id}';
+};
+
+export type tagsDeleteTagErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type tagsDeleteTagError = tagsDeleteTagErrors[keyof tagsDeleteTagErrors];
+
+export type tagsDeleteTagResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type tagsDeleteTagResponse = tagsDeleteTagResponses[keyof tagsDeleteTagResponses];
+
+export type tagsUpdateTagData = {
+    body: TagUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/tags/{id}';
+};
+
+export type tagsUpdateTagErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type tagsUpdateTagError = tagsUpdateTagErrors[keyof tagsUpdateTagErrors];
+
+export type tagsUpdateTagResponses = {
+    /**
+     * Successful Response
+     */
+    200: TagPublic;
+};
+
+export type tagsUpdateTagResponse = tagsUpdateTagResponses[keyof tagsUpdateTagResponses];
+
+export type applicationsReadApplicationsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Status
+         */
+        status?: ApplicationStatus | null;
+        /**
+         * Tag Id
+         */
+        tag_id?: string | null;
+        /**
+         * Company Id
+         */
+        company_id?: string | null;
+        /**
+         * Date From
+         */
+        date_from?: string | null;
+        /**
+         * Date To
+         */
+        date_to?: string | null;
+        /**
+         * Q
+         */
+        q?: string | null;
+        /**
+         * Sort By
+         */
+        sort_by?: 'created_at' | 'updated_at' | 'applied_at' | 'deadline' | 'title' | 'salary_max' | 'position';
+        /**
+         * Sort Dir
+         */
+        sort_dir?: 'asc' | 'desc';
+        /**
+         * Skip
+         */
+        skip?: number;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/applications/';
+};
+
+export type applicationsReadApplicationsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type applicationsReadApplicationsError = applicationsReadApplicationsErrors[keyof applicationsReadApplicationsErrors];
+
+export type applicationsReadApplicationsResponses = {
+    /**
+     * Successful Response
+     */
+    200: JobApplicationsPublic;
+};
+
+export type applicationsReadApplicationsResponse = applicationsReadApplicationsResponses[keyof applicationsReadApplicationsResponses];
+
+export type applicationsCreateApplicationData = {
+    body: JobApplicationCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/applications/';
+};
+
+export type applicationsCreateApplicationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type applicationsCreateApplicationError = applicationsCreateApplicationErrors[keyof applicationsCreateApplicationErrors];
+
+export type applicationsCreateApplicationResponses = {
+    /**
+     * Successful Response
+     */
+    201: JobApplicationPublic;
+};
+
+export type applicationsCreateApplicationResponse = applicationsCreateApplicationResponses[keyof applicationsCreateApplicationResponses];
+
+export type applicationsDeleteApplicationData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/applications/{id}';
+};
+
+export type applicationsDeleteApplicationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type applicationsDeleteApplicationError = applicationsDeleteApplicationErrors[keyof applicationsDeleteApplicationErrors];
+
+export type applicationsDeleteApplicationResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type applicationsDeleteApplicationResponse = applicationsDeleteApplicationResponses[keyof applicationsDeleteApplicationResponses];
+
+export type applicationsReadApplicationData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/applications/{id}';
+};
+
+export type applicationsReadApplicationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type applicationsReadApplicationError = applicationsReadApplicationErrors[keyof applicationsReadApplicationErrors];
+
+export type applicationsReadApplicationResponses = {
+    /**
+     * Successful Response
+     */
+    200: JobApplicationDetailPublic;
+};
+
+export type applicationsReadApplicationResponse = applicationsReadApplicationResponses[keyof applicationsReadApplicationResponses];
+
+export type applicationsUpdateApplicationData = {
+    body: JobApplicationUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/applications/{id}';
+};
+
+export type applicationsUpdateApplicationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type applicationsUpdateApplicationError = applicationsUpdateApplicationErrors[keyof applicationsUpdateApplicationErrors];
+
+export type applicationsUpdateApplicationResponses = {
+    /**
+     * Successful Response
+     */
+    200: JobApplicationPublic;
+};
+
+export type applicationsUpdateApplicationResponse = applicationsUpdateApplicationResponses[keyof applicationsUpdateApplicationResponses];
+
+export type applicationsMoveApplicationStatusData = {
+    body: JobApplicationStatusUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/applications/{id}/status';
+};
+
+export type applicationsMoveApplicationStatusErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type applicationsMoveApplicationStatusError = applicationsMoveApplicationStatusErrors[keyof applicationsMoveApplicationStatusErrors];
+
+export type applicationsMoveApplicationStatusResponses = {
+    /**
+     * Successful Response
+     */
+    200: JobApplicationPublic;
+};
+
+export type applicationsMoveApplicationStatusResponse = applicationsMoveApplicationStatusResponses[keyof applicationsMoveApplicationStatusResponses];
+
+export type applicationsReadApplicationHistoryData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/applications/{id}/history';
+};
+
+export type applicationsReadApplicationHistoryErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type applicationsReadApplicationHistoryError = applicationsReadApplicationHistoryErrors[keyof applicationsReadApplicationHistoryErrors];
+
+export type applicationsReadApplicationHistoryResponses = {
+    /**
+     * Response Applications-Read Application History
+     *
+     * Successful Response
+     */
+    200: Array<StatusHistoryPublic>;
+};
+
+export type applicationsReadApplicationHistoryResponse = applicationsReadApplicationHistoryResponses[keyof applicationsReadApplicationHistoryResponses];
+
+export type resumesReadResumesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Skip
+         */
+        skip?: number;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/resumes/';
+};
+
+export type resumesReadResumesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type resumesReadResumesError = resumesReadResumesErrors[keyof resumesReadResumesErrors];
+
+export type resumesReadResumesResponses = {
+    /**
+     * Successful Response
+     */
+    200: ResumesPublic;
+};
+
+export type resumesReadResumesResponse = resumesReadResumesResponses[keyof resumesReadResumesResponses];
+
+export type resumesUploadResumeData = {
+    body: Body_resumes_upload_resume;
+    path?: never;
+    query?: never;
+    url: '/api/v1/resumes/';
+};
+
+export type resumesUploadResumeErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type resumesUploadResumeError = resumesUploadResumeErrors[keyof resumesUploadResumeErrors];
+
+export type resumesUploadResumeResponses = {
+    /**
+     * Successful Response
+     */
+    201: ResumeDetailPublic;
+};
+
+export type resumesUploadResumeResponse = resumesUploadResumeResponses[keyof resumesUploadResumeResponses];
+
+export type resumesDeleteResumeData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/resumes/{id}';
+};
+
+export type resumesDeleteResumeErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type resumesDeleteResumeError = resumesDeleteResumeErrors[keyof resumesDeleteResumeErrors];
+
+export type resumesDeleteResumeResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type resumesDeleteResumeResponse = resumesDeleteResumeResponses[keyof resumesDeleteResumeResponses];
+
+export type resumesReadResumeData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/resumes/{id}';
+};
+
+export type resumesReadResumeErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type resumesReadResumeError = resumesReadResumeErrors[keyof resumesReadResumeErrors];
+
+export type resumesReadResumeResponses = {
+    /**
+     * Successful Response
+     */
+    200: ResumeDetailPublic;
+};
+
+export type resumesReadResumeResponse = resumesReadResumeResponses[keyof resumesReadResumeResponses];
+
+export type resumesUpdateResumeData = {
+    body: ResumeUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/resumes/{id}';
+};
+
+export type resumesUpdateResumeErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type resumesUpdateResumeError = resumesUpdateResumeErrors[keyof resumesUpdateResumeErrors];
+
+export type resumesUpdateResumeResponses = {
+    /**
+     * Successful Response
+     */
+    200: ResumePublic;
+};
+
+export type resumesUpdateResumeResponse = resumesUpdateResumeResponses[keyof resumesUpdateResumeResponses];
+
+export type resumesUploadResumeVersionData = {
+    body: Body_resumes_upload_resume_version;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/resumes/{id}/versions';
+};
+
+export type resumesUploadResumeVersionErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type resumesUploadResumeVersionError = resumesUploadResumeVersionErrors[keyof resumesUploadResumeVersionErrors];
+
+export type resumesUploadResumeVersionResponses = {
+    /**
+     * Successful Response
+     */
+    201: ResumeDetailPublic;
+};
+
+export type resumesUploadResumeVersionResponse = resumesUploadResumeVersionResponses[keyof resumesUploadResumeVersionResponses];
+
+export type resumesDownloadResumeVersionData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+        /**
+         * Version Id
+         */
+        version_id: string;
+    };
+    query?: never;
+    url: '/api/v1/resumes/{id}/versions/{version_id}/download';
+};
+
+export type resumesDownloadResumeVersionErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type resumesDownloadResumeVersionError = resumesDownloadResumeVersionErrors[keyof resumesDownloadResumeVersionErrors];
+
+export type resumesDownloadResumeVersionResponses = {
+    /**
+     * Successful Response
+     */
+    200: unknown;
+};
+
+export type remindersReadRemindersData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Application Id
+         */
+        application_id?: string | null;
+        /**
+         * Upcoming Only
+         */
+        upcoming_only?: boolean;
+        /**
+         * Include Dismissed
+         */
+        include_dismissed?: boolean;
+        /**
+         * Is Sent
+         */
+        is_sent?: boolean | null;
+        /**
+         * Skip
+         */
+        skip?: number;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/reminders/';
+};
+
+export type remindersReadRemindersErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type remindersReadRemindersError = remindersReadRemindersErrors[keyof remindersReadRemindersErrors];
+
+export type remindersReadRemindersResponses = {
+    /**
+     * Successful Response
+     */
+    200: RemindersPublic;
+};
+
+export type remindersReadRemindersResponse = remindersReadRemindersResponses[keyof remindersReadRemindersResponses];
+
+export type remindersCreateReminderData = {
+    body: ReminderCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/reminders/';
+};
+
+export type remindersCreateReminderErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type remindersCreateReminderError = remindersCreateReminderErrors[keyof remindersCreateReminderErrors];
+
+export type remindersCreateReminderResponses = {
+    /**
+     * Successful Response
+     */
+    201: ReminderPublic;
+};
+
+export type remindersCreateReminderResponse = remindersCreateReminderResponses[keyof remindersCreateReminderResponses];
+
+export type remindersDeleteReminderData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/reminders/{id}';
+};
+
+export type remindersDeleteReminderErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type remindersDeleteReminderError = remindersDeleteReminderErrors[keyof remindersDeleteReminderErrors];
+
+export type remindersDeleteReminderResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type remindersDeleteReminderResponse = remindersDeleteReminderResponses[keyof remindersDeleteReminderResponses];
+
+export type remindersUpdateReminderData = {
+    body: ReminderUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/reminders/{id}';
+};
+
+export type remindersUpdateReminderErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type remindersUpdateReminderError = remindersUpdateReminderErrors[keyof remindersUpdateReminderErrors];
+
+export type remindersUpdateReminderResponses = {
+    /**
+     * Successful Response
+     */
+    200: ReminderPublic;
+};
+
+export type remindersUpdateReminderResponse = remindersUpdateReminderResponses[keyof remindersUpdateReminderResponses];
 
 export type privateCreateUserData = {
     body: PrivateUserCreate;
