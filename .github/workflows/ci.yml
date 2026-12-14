@@ -32,11 +32,11 @@ jobs:
         run: uv sync
       - name: Run backend tests (SQLite harness)
         env:
-          TEST_DATABASE_URL: sqlite:///:memory:
+          TEST_DATABASE_URL: "sqlite:///:memory:"
           FASTAPI_ENV: development
           PROJECT_NAME: JobPilot AI
           SECRET_KEY: ci-test-secret-key-not-for-production
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/app
+          DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/app"
           FIRST_SUPERUSER: admin@example.com
           FIRST_SUPERUSER_PASSWORD: ci-test-password-123
         run: uv run pytest -v
