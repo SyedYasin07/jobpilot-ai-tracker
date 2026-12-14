@@ -8,3 +8,16 @@ backend/app/frontend/
 /playwright/.cache/
 backend/uploads/
 frontend/package-lock.json
+
+# Python & Tests
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment files
+.env
+.env.*
+!.env.example

@@ -3,7 +3,7 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Self
 
-from pydantic import model_validator
+from pydantic import field_validator, model_validator
 from sqlalchemy import DateTime, Index, Text, UniqueConstraint
 from sqlalchemy import Enum as SAEnum
 from sqlmodel import Field, Relationship, SQLModel
@@ -150,6 +150,14 @@ class JobApplicationBase(SQLModel):
     notes: str | None = Field(default=None, sa_type=Text)
     applied_at: datetime | None = Field(default=None, sa_type=DateTime(timezone=True))
     deadline: datetime | None = Field(default=None, sa_type=DateTime(timezone=True))
+
+    @field_validator("title")
+    @classmethod
+    def _validate_non_blank_title(cls, value: str) -> str:
+        stripped = value.strip()
+        if not stripped:
+            raise ValueError("Title must not be blank")
+        return stripped
 
     @model_validator(mode="after")
     def _validate_salary_range(self) -> Self:
